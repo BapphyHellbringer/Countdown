@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Countdown</title>
+        <meta name="author" content="Bapphy Hellbringer">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=New+Rocker&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+        <link rel="stylesheet" href="countdown.css">
+    </head>
+
+    <body>
+
+        <div class="animate__animated timeInputContainer dots">
+            <form id="streamtimeForm">
+                <label for="streamtime">Streamtime<input type="datetime-local" id="streamtime" name="streamtime" required></label>
+                <button type="submit">Start Countdown</button>
+            </form>
+        </div>
+
+        <div class="animate__animated countdownContainer hide">
+            <p id="countdown"></p>
+            <button id="resetButton" type="button">Reset Countdown</button>
+        </div>
+        <script src="countdown.js"></script>
+    </body>
+</html>

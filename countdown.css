@@ -1,0 +1,195 @@
+:root{
+    --bapphy-light-red: #e9425c;
+    --bapphy-dark-red: #933048;
+    --bapphy-light-black: #37414e;
+    --bapphy-dark-black: #161e2f;
+    --bapphy-light-gray: #d9e5ec;
+    --bapphy-medium-gray: #66768c;
+    --bapphy-red-gradient: linear-gradient(
+        to bottom,
+        var(--bapphy-light-red),
+        var(--bapphy-dark-red));
+    --bapphy-black-gradient: linear-gradient(
+        to bottom,
+        var(--bapphy-light-black),
+        var(--bapphy-dark-black));
+    --bapphy-gray-gradient: linear-gradient(
+        to bottom,
+        var(--bapphy-light-gray),
+        var(--bapphy-medium-gray));
+
+    --text-color: var(--bapphy-light-gray);    
+    --hover-text-color: var(--bapphy-dark-black);
+    --accent-color: var(--bapphy-light-red);
+    --bg-color: var(--bapphy-light-black);
+    --bg-gradient: var(--bapphy-black-gradient);
+    --accent-gradient: var(--bapphy-red-gradient);
+    --other-gradient: var(--bapphy-gray-gradient);
+    --bg-shadow: #161e2fe7;
+    --bg-pattern-img: radial-gradient(
+                        circle at center,
+                        black var(--dot-size),
+                        transparent 0);
+
+    --black-shadow: 0px 10px 5px 0px var(--bg-shadow);
+    --hover-black-shadow: 0px 14px 7px 0px var(--bg-shadow);
+    --focus-black-shadow: 0px 5px 3px 0px var(--bg-shadow);
+
+    --countdown-size: 80pt;
+
+    --title-font: "New Rocker", system-ui;
+    --text-font: "Roboto", sans-serif;
+    --border-radius: 30px;
+    --dot-size: 10px;
+    
+    --wiggle: wiggle 2s infinite;
+}
+
+@keyframes wiggle {
+    0% { transform: rotate(0deg) scale(1); }
+   50% { transform: scale(1.1); }
+   80% { transform: rotate(0deg) scale(1); }
+   85% { transform: rotate(5deg); }
+   95% { transform: rotate(-5deg) }
+  100% { transform: rotate(0deg) }
+}
+
+html, body{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+}
+
+.hide{
+    display: none !important;
+}
+
+
+/*LOGIN*/
+.timeInputContainer{
+    position: relative;
+    align-self: center;
+    margin-bottom: 60px;
+    background-color: var(--bg-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--black-shadow);
+}
+
+#streamtimeForm{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+}
+
+label{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--accent-color);
+    font-family: var(--title-font);
+    font-size: 48px;
+}
+
+#streamtime{
+    margin-top: 15px;
+    font-family: var(--text-font);
+    color: var(--hover-text-color);
+    font-size: 18pt;
+    padding: 10px 15px;
+    border-radius: 30px;
+}
+
+#streamtimeForm > button{
+    margin-top: 30px;
+    padding: 15px;
+    background-image: var(--accent-gradient);
+    color: var(--text-color);
+    font-family: var(--title-font);
+    font-size: 18pt;
+    border: 0;
+    border-radius: var(--border-radius);
+    box-shadow: var(--black-shadow);
+}
+
+#streamtimeForm > button:hover:not(:focus){
+    background-image: var(--other-gradient);
+    color: var(--hover-text-color);
+    animation: var(--wiggle);
+    box-shadow: var(--hover-black-shadow);
+}
+
+#streamtimeForm > button:focus{
+    background-image: var(--bg-gradient);
+    columns: var(--text-color);
+    box-shadow: var(--focus-black-shadow);
+}
+
+.timeInputContainer > form{
+    position: relative;
+    z-index: 1;
+}
+
+.dots::after{
+    overflow: hidden;
+    content: '';
+    position: absolute;
+    z-index: 0;
+    background-image: var(--bg-gradient);
+    inset: 0;
+    mask-image: 
+        var(--bg-pattern-img), 
+        var(--bg-pattern-img);
+
+    mask-size: calc(var(--dot-size)*4) calc(var(--dot-size)*4);                      
+    mask-position: 0 0, calc(var(--dot-size)*2) calc(var(--dot-size)*2);      
+    border-radius: 30px;          
+}
+
+/*COUNTDOWN*/
+
+.countdownContainer{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-right: 180px;
+    margin-bottom: 180px;
+}
+
+#countdown{
+    margin: 0;
+    font-family: var(--title-font);
+    font-size: var(--countdown-size);
+    color: var(--text-color);
+    text-shadow: 10px 10px var(--bg-shadow);
+}
+
+#resetButton{
+    margin-top: 30px;
+    padding: 15px;
+    background-image: var(--accent-gradient);
+    color: var(--text-color);
+    font-size: 16pt;
+    border: 0;
+    border-radius: var(--border-radius);
+    box-shadow: var(--black-shadow);
+}
+
+#resetButton:hover:not(:focus){
+    background-image: var(--other-gradient);
+    color: var(--hover-text-color);
+    animation: var(--wiggle);
+    box-shadow: var(--hover-black-shadow);
+}
+
+#resetButton:focus{
+    background-image: var(--bg-gradient);
+    columns: var(--text-color);
+    box-shadow: var(--focus-black-shadow);
+}
